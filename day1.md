@@ -20,13 +20,13 @@ mysql -u root -p    #不写-h和-P默认如上
 
 数据类型：int：
 
-![MySQL 笔记截图](assets/file-20261210133010687.png)
+![MySQL 笔记截图](file-20261210133010687.png)
 
 age TINYINT UNSIGNED
 score DOUBLE(4,1)  #分数最长为4位，最多一位小数
 char：
 
-![MySQL 笔记截图](assets/file-20261210133505046.png)
+![MySQL 笔记截图](file-20261210133505046.png)
 
 CHAR(10)  #字符占用空间都10，空间换时间
 VARCHAR(10) #根据字符数计算占用，最多为10，需要计算占用空间，费时间（时间换空间）
@@ -34,7 +34,7 @@ BLOB TEXT
 
 date：
 
-![MySQL 笔记截图](assets/file-20261210134110332.png)
+![MySQL 笔记截图](file-20261210134110332.png)
 
 birthday DATE
 

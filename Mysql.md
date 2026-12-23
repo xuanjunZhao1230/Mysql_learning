@@ -1,7 +1,7 @@
 面试题汇总
 1.索引失效场景及原因
 
-![MySQL 笔记截图](assets/file-20261221092859668.png)
+![MySQL 笔记截图](file-20261221092859668.png)
 
 2.为什么使用B+Tree
 高度低；磁盘I/O次数相对较少；数据集中在叶子结点，因此查询路径长度更稳定；链表连接，索引键有序，更适合范围查询、排序和顺序遍历
@@ -55,13 +55,13 @@ mysql -u root -p    #不写-h和-P默认如上
 
 数据类型：int：
 
-![MySQL 笔记截图](assets/file-20261210133010687.png)
+![MySQL 笔记截图](file-20261210133010687.png)
 
 age TINYINT UNSIGNED
 score DOUBLE(4,1)  #分数最长为4位，最多一位小数
 char：
 
-![MySQL 笔记截图](assets/file-20261210133505046.png)
+![MySQL 笔记截图](file-20261210133505046.png)
 
 CHAR(10)  #字符占用空间都10，空间换时间
 VARCHAR(10) #根据字符数计算占用，最多为10，需要计算占用空间，费时间（时间换空间）
@@ -69,7 +69,7 @@ BLOB TEXT
 
 date：
 
-![MySQL 笔记截图](assets/file-20261210134110332.png)
+![MySQL 笔记截图](file-20261210134110332.png)
 
 birthday DATE
 
@@ -97,7 +97,7 @@ INSERT INTO employee values (2,2,'张无忌','男',18,123456789123456789,'2001-1
 查询单列是因为查询的频次远高于增删改，且GET是幂等且不会改变原数据，POST不幂等且会改变。
 单表查询:
 
-![MySQL 笔记截图](assets/file-20261214094510502.png)
+![MySQL 笔记截图](file-20261214094510502.png)
 
 基本查询:SELECT 字段1，字段2 FROM 表名;  #通配符为*
 设置别名:SELECT 字段1 AS one FROM 表名;
@@ -105,7 +105,7 @@ INSERT INTO employee values (2,2,'张无忌','男',18,123456789123456789,'2001-1
 
 条件查询：
 
-![MySQL 笔记截图](assets/file-20261214101408182.png)
+![MySQL 笔记截图](file-20261214101408182.png)
 
 SELECT * FROM employee WHERE idcard IS NOT NULL; #null不是一个值，不能用=
 SELECT * FROM employee WHERE age != 100   #等同于age <> 100
@@ -149,17 +149,17 @@ DCL（数据控制语言）
 管理数据库用户，控制数据库的访问权限
 用户管理
 
-![MySQL 笔记截图](assets/file-20261214131419330.png)
+![MySQL 笔记截图](file-20261214131419330.png)
 
 权限控制
 
-![MySQL 笔记截图](assets/file-20261214132442771.png)
+![MySQL 笔记截图](file-20261214132442771.png)
 
 
 **<font color="#ff0000">函数！！！</font>**
 字符串函数:
 
-![MySQL 笔记截图](assets/file-20261214133954835.png)
+![MySQL 笔记截图](file-20261214133954835.png)
 
 select concat('hello','mysql');  -->  hellomysql
 select lower('Hello');  -->  hello
@@ -171,7 +171,7 @@ select substring('hello mysql',1,5);  --> hello #从第一位开始截取长度�
 
 数值函数：
 
-![MySQL 笔记截图](assets/file-20261214134902242.png)
+![MySQL 笔记截图](file-20261214134902242.png)
 
 select ceil(1.5);  -->  2
 select floor(1.8)  -->  1
@@ -182,17 +182,17 @@ select round(2.345,2);  -->  2.34
 
 日期函数：
 
-![MySQL 笔记截图](assets/file-20261214140332385.png)
+![MySQL 笔记截图](file-20261214140332385.png)
 
 
 流程函数：
 
-![MySQL 笔记截图](assets/file-20261214140514326.png)
+![MySQL 笔记截图](file-20261214140514326.png)
 
 
 <font color="#ff0000">约束(外键很多公司不让用，因为严重影响效率，了解即可)</font>
 
-![MySQL 笔记截图](assets/file-20261214142457018.png)
+![MySQL 笔记截图](file-20261214142457018.png)
 
 非空约束：NOT NULL
 唯一约束:UNIQUE
@@ -216,12 +216,12 @@ Day 3
 <font color="#ff0000">多表查询（**需要保留某张表里“匹配不上”的记录，就用外连接；只关心两张表能对上的数据，就用内连接**）</font>
  select * from emp,dept;这样写多表查询需要消除无效的笛卡尔积（select * from emp,dept where dept_id=dept.id;(让键对应达到过滤的目的)）
 
-![MySQL 笔记截图](assets/file-20261215111850487.png)
+![MySQL 笔记截图](file-20261215111850487.png)
 
  
  emp：
 
-![MySQL 笔记截图](assets/file-20261215132724833.png)
+![MySQL 笔记截图](file-20261215132724833.png)
 
  内连接：查询两张表的交集部分(显式和隐式执行时一样，但是显式可读性更好，而且不会丢失查询条件on，隐式可能遗忘where导致笛卡尔积)
  表结构：emp，dept    连接条件：emp.dept_id=dept.id
@@ -237,7 +237,7 @@ SELECT * FROM dept RIGHT JOIN emp ON emp.dept_id = dept.id;
 
 自连接（把一张表看成两张表）：
 
-![MySQL 笔记截图](assets/file-20261215132840879.png)
+![MySQL 笔记截图](file-20261215132840879.png)
 
 查询员工直属领导的id：SELECT * FROM emp a ,emp b WHERE a.managerid = b.id;
 查询所有员工及其领导的名字，如果没有领导也需要查询出来：
@@ -251,12 +251,12 @@ select * from emp where dept_id = (
 );
 列子查询：
 
-![MySQL 笔记截图](assets/file-20261215135103370.png)
+![MySQL 笔记截图](file-20261215135103370.png)
 
 
 行子查询：
 
-![MySQL 笔记截图](assets/file-20261215140137255.png)
+![MySQL 笔记截图](file-20261215140137255.png)
 
 
 表子查询（IN）
@@ -268,7 +268,7 @@ set @@autocommit=0;  #数据库语言默认自动提交，设置autocommit为0�
 
 <font color="#ff0000">commit和rollback是二选一的关系即提交后无法回滚，在innodb里sql语法错误不会自动回滚，需要借助python的try，except</font>
 
-![MySQL 笔记截图](assets/file-20261216092620470.png)
+![MySQL 笔记截图](file-20261216092620470.png)
 
 START TRANSACTION;或 BEGIN;  #开始事务
 select * from account where name = '张三';
@@ -286,12 +286,12 @@ A：原子性 C：一致性 I：隔离性 D：持久性
 幻读：一个事务按照条件查询数据时，没有对应的数据行，但是插入数据时又发现这行数据已经存在（幻读是在解决了不可重复读的基础上出现的，如下图事务A第一次查不到id=1，之后事务B插入id=1，然后事务A准备插入，又发现id=1的已存在，所以再次查询，但是因为可重复读，所以一个事务中两次查询结果一致，依旧查询不到）
 
 
-![MySQL 笔记截图](assets/file-20261216094048256.png)
+![MySQL 笔记截图](file-20261216094048256.png)
 
 
 事务隔离级别：隔离级别越高越安全，但是效率越低
 
-![MySQL 笔记截图](assets/file-20261216094741389.png)
+![MySQL 笔记截图](file-20261216094741389.png)
 
              读未提交 读已提交 可重复读 串行化
 查看事务隔离级别：SELECT @@TRANSACTION_ISOLATION;
@@ -301,7 +301,7 @@ A：原子性 C：一致性 I：隔离性 D：持久性
 <font color="#ff0000">Day4  进阶篇！！！</font>
 存储引擎
 
-![MySQL 笔记截图](assets/file-20261216111314722.png)
+![MySQL 笔记截图](file-20261216111314722.png)
 
 连接层 -->服务层 -->引擎层（index）-->存储层（系统文件，日志） #存储引擎没有好坏之分，只有适不适合，mysql默认InnoDB
 InnoDB：事务，行级锁，外键 
@@ -309,27 +309,27 @@ InnoDB：事务，行级锁，外键
 索引
 优缺点：
 
-![MySQL 笔记截图](assets/file-20261216114847259.png)
+![MySQL 笔记截图](file-20261216114847259.png)
 
 缺点几乎可以忽略
 
 B+tree索引结构：
 二叉树的弊端：顺序插入时会退化成链表，查询性能大大降低。大数据量情况下层级较深检索速度慢
 
-![MySQL 笔记截图](assets/file-20261216121839285.png)
+![MySQL 笔记截图](file-20261216121839285.png)
 
 B-tree：以一颗最大度数为5的b-tree为例（度数指的是一个节点的子节点个数）
 https://www.cs.usfca.edu/~galles/visualization/BTree.html
 
-![MySQL 笔记截图](assets/file-20261216122306433.png)
+![MySQL 笔记截图](file-20261216122306433.png)
 
 B+tree：所有数据都存放在叶子节点，非叶子节点只起到索引的作用
 
-![MySQL 笔记截图](assets/file-20261216132653389.png)
+![MySQL 笔记截图](file-20261216132653389.png)
 
 hash索引：采用一定的hash算法，将键值换算成新的hash值，映射到对应的槽位上，然后存储在hash表中（多个key的hash值可能会是同一个，这就是哈希冲突，用链表解决哈希冲突，链表过长时每种语言有不同方法）
 
-![MySQL 笔记截图](assets/file-20261216133143037.png)
+![MySQL 笔记截图](file-20261216133143037.png)
 
 
 思考题
@@ -340,7 +340,7 @@ hash索引：采用一定的hash算法，将键值换算成新的hash值，映�
 
 索引分类
 
-![MySQL 笔记截图](assets/file-20261216134453430.png)
+![MySQL 笔记截图](file-20261216134453430.png)
 
 InnoDB中根据索引存储类型又可以分为聚簇索引和非聚簇索引
 聚簇索引（必须有，而且只有一个）：将数据存储与索引放到了一块，索引结构的叶子节点保存了行数据
@@ -349,7 +349,7 @@ InnoDB中根据索引存储类型又可以分为聚簇索引和非聚簇索引
 
 非聚簇索引下挂的是聚簇索引的id，聚簇索引下挂的是完整的行数据（回表：走二级索引找到主键值，然后根据主键找聚簇索引的行数据。根据聚簇索引查询效率更高，因为不需要回表）
 
-![MySQL 笔记截图](assets/file-20261217100458575.png)
+![MySQL 笔记截图](file-20261217100458575.png)
 
 create
 
@@ -375,7 +375,7 @@ key_len：索引长度（看索引字段长度）
 rows:预计需要检查的行数，并非最终返回的记录数量（没什么价值）
 filtered：表示预计经过当前表的条件过滤后，保留下来的记录占扫描记录的百分比，越大越好，越大说明过滤越充分
 
-![MySQL 笔记截图](assets/file-20261217134149989.png)
+![MySQL 笔记截图](file-20261217134149989.png)
 
 
 验证索引效率
@@ -419,14 +419,14 @@ select count(distinct substring(email,1,5))/count( * )
  
  联合索引通常优于单列索引，但是联合索引并不绝对优于单列索引。联合索引适合多条件组合查询，可以减少扫描行数和回表次数，还能提高覆盖索引的利用率。但是联合索引受到<font color="#ff0000">最左前缀法则</font>（通常把查询频率高的放在左边，依次排开）的限制，同时单个索引的存储空间和维护成本通常更高。因此需要结合实际业务的查询频率、字段区分度、更新频率以及执行计划进行选择。
 
-![MySQL 笔记截图](assets/file-20261218095540089.png)
+![MySQL 笔记截图](file-20261218095540089.png)
 
 
 **等值查询放前面，范围查询尽量放后面**，这样可以让mysql缩小查询范围，因为查询的起始位置定位更准了
 
 ***索引设计原则！！！***
 
-![MySQL 笔记截图](assets/file-20261218095728090.png)
+![MySQL 笔记截图](file-20261218095728090.png)
 
 
 Day 5
@@ -436,7 +436,7 @@ Day 5
 手动提交事务（不止是插入，其他操作手动提交也算优化）：可以将多次insert操作合并为一次事务提交，减少事务提交次数和磁盘I/O开销，从而提高插入效率
 大批量插入数据：不用insert（性能较低），用load加载（不用写sql语句，如下左图）
 
-![MySQL 笔记截图](assets/file-20261218104126273.png)
+![MySQL 笔记截图](file-20261218104126273.png)
 
 
 主键优化：
@@ -470,13 +470,13 @@ unlock tables; #解锁
 元数据锁：系统自动控制，在访问一张表的时候自动加上，主要是为了维护表元数据的数据一致性，在表上有活动事务的时候，不可以对元数据进行写入操作
 意向锁：加意向排他锁之后别的语句再加锁会阻塞，共享锁不会
 
-![MySQL 笔记截图](assets/file-20261222092320070.png)
+![MySQL 笔记截图](file-20261222092320070.png)
 
 
 行级锁（重要）：每次操作锁住对应的行数据。锁定粒度最小，发生锁冲突的概率最低，并发度最高。应用在InnoDB存储引擎中
 行锁：锁定单个行记录的锁，防止其他事物修改
 
-![MySQL 笔记截图](assets/file-20261222150722380.png)
+![MySQL 笔记截图](file-20261222150722380.png)
 
 INSERT UPDATE DELETE自动加排他锁
 SELECT 不加锁
@@ -501,7 +501,7 @@ WHERE id = 15 FOR UPDATE; #表中没有id为15的记录，此时会锁住10-20�
 InnoDB引擎
 逻辑存储结构（了解）
 
-![MySQL 笔记截图](assets/file-20261222162555812.png)
+![MySQL 笔记截图](file-20261222162555812.png)
 
 架构
 内存结构：
@@ -511,11 +511,11 @@ Log Buffer（日志缓冲区）：用来保存要写入磁盘的log日志数据�
 
 事务原理
 
-![MySQL 笔记截图](assets/file-20261222174711785.png)
+![MySQL 笔记截图](file-20261222174711785.png)
 
 redo log:记录的是事务提交时数据页的物理修改，是用来实现事务的持久性。由两部分组成：redo log buffer和redo log file（下图两份日志循环写，写入磁盘就清理重写接下来的），前者在内存中，后者在磁盘中。当事务提交之后就会把所有修改信息都存到该日志文件中，用于在刷新脏页到磁盘发生错误时，进行数据恢复使用。
 
-![MySQL 笔记截图](assets/file-20261222175716467.png)
+![MySQL 笔记截图](file-20261222175716467.png)
 
 undo log：记录数据被修改前的信息，作用：提供回滚和MVCC
 
@@ -530,19 +530,19 @@ DB_ROLL_PTR:回滚指针，指向这条记录的上一个版本，用于配合un
 DB_ROW_ID:隐藏主键，如果表结构没有指定主键，将会生成该隐藏字段，有主键的话将不会生成
 undo log版本链：不同事务或想同事务对同一条记录的修改会导致该记录的undo log生成一条记录版本链表，链表的头部是最新的旧记录，链表的尾部是最早的旧记录（查询不修改，无undo log）
 
-![MySQL 笔记截图](assets/file-20261223092213346.png)
+![MySQL 笔记截图](file-20261223092213346.png)
 
 
 Day 8
 MVCC实现原理
 RC隔离级别下每次执行快照读都生成readview，同一事务可以有多个readview 
 
-![MySQL 笔记截图](assets/file-20261223093511964.png)
+![MySQL 笔记截图](file-20261223093511964.png)
 
 
 RR隔离级别下，仅在每个事务中第一次执行快照读时生成readview，后续该事务中复用该readview，每个事务最多只有一个readview
 
-![MySQL 笔记截图](assets/file-20261223102256972.png)
+![MySQL 笔记截图](file-20261223102256972.png)
 
 m_ids:操作同一条记录的当前未提交的事务（活跃事务）
 min_trx_id:最小事务编号
@@ -561,7 +561,7 @@ show variables like '%log_error%'
 二进制日志bin log:
 记录了所有的DDL（创建）语句和DML（增删改）语句，但不包括数据查询语句（bin log只记录变化，不记录数据库完整信息）
 
-![MySQL 笔记截图](assets/file-20261223104717622.png)
+![MySQL 笔记截图](file-20261223104717622.png)
 
 作用：灾难时的数据恢复；mysql的主从复制
 
@@ -570,11 +570,11 @@ show variables like '%log_error%'
 作用：主库出现问题，可以快速切换到从库提供服务；实现读写分离，降低主库的访问压力；可以在从库中执行备份，以避免备份期间影响主库服务
 主从复制原理：首先进行主库全量备份（mysqldump），把主库的所有数据导入从库。之后因为主库所有数据变更都记录在bin log中，所以从库的IOthread线程会读取主库的bin log并写入自身的Relay log（中继日志），从库的SQLthread线程会读取中继日志的数据变化并在从库中执行语句以达到同步的目的
 
-![MySQL 笔记截图](assets/file-20261223112445819.png)
+![MySQL 笔记截图](file-20261223112445819.png)
 
 
 读写分离：写入连接主库，读取连接从库，中间通过Mycat连接，这样可以减小单台数据库的压力
 
-![MySQL 笔记截图](assets/file-20261223112908930.png)
+![MySQL 笔记截图](file-20261223112908930.png)
 
 

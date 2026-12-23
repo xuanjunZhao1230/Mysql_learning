@@ -14,7 +14,7 @@ INSERT INTO employee values (2,2,'张无忌','男',18,123456789123456789,'2001-1
 查询单列是因为查询的频次远高于增删改，且GET是幂等且不会改变原数据，POST不幂等且会改变。
 单表查询:
 
-![MySQL 笔记截图](assets/file-20261214094510502.png)
+![MySQL 笔记截图](file-20261214094510502.png)
 
 基本查询:SELECT 字段1，字段2 FROM 表名;  #通配符为*
 设置别名:SELECT 字段1 AS one FROM 表名;
@@ -22,7 +22,7 @@ INSERT INTO employee values (2,2,'张无忌','男',18,123456789123456789,'2001-1
 
 条件查询：
 
-![MySQL 笔记截图](assets/file-20261214101408182.png)
+![MySQL 笔记截图](file-20261214101408182.png)
 
 SELECT * FROM employee WHERE idcard IS NOT NULL; #null不是一个值，不能用=
 SELECT * FROM employee WHERE age != 100   #等同于age <> 100
@@ -66,17 +66,17 @@ DCL（数据控制语言）
 管理数据库用户，控制数据库的访问权限
 用户管理
 
-![MySQL 笔记截图](assets/file-20261214131419330.png)
+![MySQL 笔记截图](file-20261214131419330.png)
 
 权限控制
 
-![MySQL 笔记截图](assets/file-20261214132442771.png)
+![MySQL 笔记截图](file-20261214132442771.png)
 
 
 **<font color="#ff0000">函数！！！</font>**
 字符串函数:
 
-![MySQL 笔记截图](assets/file-20261214133954835.png)
+![MySQL 笔记截图](file-20261214133954835.png)
 
 select concat('hello','mysql');  -->  hellomysql
 select lower('Hello');  -->  hello
@@ -88,7 +88,7 @@ select substring('hello mysql',1,5);  --> hello #从第一位开始截取长度�
 
 数值函数：
 
-![MySQL 笔记截图](assets/file-20261214134902242.png)
+![MySQL 笔记截图](file-20261214134902242.png)
 
 select ceil(1.5);  -->  2
 select floor(1.8)  -->  1
@@ -99,17 +99,17 @@ select round(2.345,2);  -->  2.34
 
 日期函数：
 
-![MySQL 笔记截图](assets/file-20261214140332385.png)
+![MySQL 笔记截图](file-20261214140332385.png)
 
 
 流程函数：
 
-![MySQL 笔记截图](assets/file-20261214140514326.png)
+![MySQL 笔记截图](file-20261214140514326.png)
 
 
 <font color="#ff0000">约束(外键很多公司不让用，因为严重影响效率，了解即可)</font>
 
-![MySQL 笔记截图](assets/file-20261214142457018.png)
+![MySQL 笔记截图](file-20261214142457018.png)
 
 非空约束：NOT NULL
 唯一约束:UNIQUE

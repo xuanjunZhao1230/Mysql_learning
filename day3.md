@@ -2,12 +2,12 @@ Day 3
 <font color="#ff0000">多表查询（**需要保留某张表里“匹配不上”的记录，就用外连接；只关心两张表能对上的数据，就用内连接**）</font>
  select * from emp,dept;这样写多表查询需要消除无效的笛卡尔积（select * from emp,dept where dept_id=dept.id;(让键对应达到过滤的目的)）
 
-![MySQL 笔记截图](assets/file-20261215111850487.png)
+![MySQL 笔记截图](file-20261215111850487.png)
 
  
  emp：
 
-![MySQL 笔记截图](assets/file-20261215132724833.png)
+![MySQL 笔记截图](file-20261215132724833.png)
 
  内连接：查询两张表的交集部分(显式和隐式执行时一样，但是显式可读性更好，而且不会丢失查询条件on，隐式可能遗忘where导致笛卡尔积)
  表结构：emp，dept    连接条件：emp.dept_id=dept.id
@@ -23,7 +23,7 @@ SELECT * FROM dept RIGHT JOIN emp ON emp.dept_id = dept.id;
 
 自连接（把一张表看成两张表）：
 
-![MySQL 笔记截图](assets/file-20261215132840879.png)
+![MySQL 笔记截图](file-20261215132840879.png)
 
 查询员工直属领导的id：SELECT * FROM emp a ,emp b WHERE a.managerid = b.id;
 查询所有员工及其领导的名字，如果没有领导也需要查询出来：
@@ -37,12 +37,12 @@ select * from emp where dept_id = (
 );
 列子查询：
 
-![MySQL 笔记截图](assets/file-20261215135103370.png)
+![MySQL 笔记截图](file-20261215135103370.png)
 
 
 行子查询：
 
-![MySQL 笔记截图](assets/file-20261215140137255.png)
+![MySQL 笔记截图](file-20261215140137255.png)
 
 
 表子查询（IN）
@@ -54,7 +54,7 @@ set @@autocommit=0;  #数据库语言默认自动提交，设置autocommit为0�
 
 <font color="#ff0000">commit和rollback是二选一的关系即提交后无法回滚，在innodb里sql语法错误不会自动回滚，需要借助python的try，except</font>
 
-![MySQL 笔记截图](assets/file-20261216092620470.png)
+![MySQL 笔记截图](file-20261216092620470.png)
 
 START TRANSACTION;或 BEGIN;  #开始事务
 select * from account where name = '张三';
@@ -72,12 +72,12 @@ A：原子性 C：一致性 I：隔离性 D：持久性
 幻读：一个事务按照条件查询数据时，没有对应的数据行，但是插入数据时又发现这行数据已经存在（幻读是在解决了不可重复读的基础上出现的，如下图事务A第一次查不到id=1，之后事务B插入id=1，然后事务A准备插入，又发现id=1的已存在，所以再次查询，但是因为可重复读，所以一个事务中两次查询结果一致，依旧查询不到）
 
 
-![MySQL 笔记截图](assets/file-20261216094048256.png)
+![MySQL 笔记截图](file-20261216094048256.png)
 
 
 事务隔离级别：隔离级别越高越安全，但是效率越低
 
-![MySQL 笔记截图](assets/file-20261216094741389.png)
+![MySQL 笔记截图](file-20261216094741389.png)
 
              读未提交 读已提交 可重复读 串行化
 查看事务隔离级别：SELECT @@TRANSACTION_ISOLATION;
